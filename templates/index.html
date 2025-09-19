@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Study Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="video-container">
+        <h1>Video Lesson</h1>
+        <video id="video-player" width="100%" controls>
+            <source src="https://dvvjss30yao86.cloudfront.net/physics_god.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="container">
+        <div class="transcript-container">
+            <h2>Transcript</h2>
+            <div id="transcript"></div>
+        </div>
+        <div class="chat-container">
+            <h1>Study Assistant Chatbot</h1>
+            <div id="chat-window">
+                <div id="chat-output"></div>
+            </div>
+            <form id="chat-form">
+                <input type="text" id="question" placeholder="Ask a question or click a transcript line..." required>
+                <div class="mode-selector">
+                    <span>Mode:</span>
+                    <label><input type="radio" name="mode" value="Explain" checked> Explain</label>
+                    <label><input type="radio" name="mode" value="Summarize"> Summarize</label>
+                    <label><input type="radio" name="mode" value="Recommend"> Recommend</label>
+                    <label><input type="radio" name="mode" value="Concepts"> Concepts</label>
+                </div>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const transcriptContainer = document.getElementById('transcript');
+            const videoPlayer = document.getElementById('video-player');
+
+            // Fetch transcript
+            const transcriptResponse = await fetch('/transcript');
+            const transcriptData = await transcriptResponse.json();
+            const transcript = transcriptData.transcript;
+
+            // Display transcript
+            transcript.split('\n').forEach(line => {
+                if (line.trim()) {
+                    const lineElement = document.createElement('div');
+                    const [timestamp, text] = line.split(' - ');
+                    lineElement.innerHTML = `<strong>${timestamp}</strong> - <span>${text}</span>`;
+                    lineElement.classList.add('transcript-line');
+                    lineElement.dataset.timestamp = timestamp;
+                    lineElement.dataset.text = text;
+
+                    // Click to ask question and jump to video time
+                    lineElement.addEventListener('click', () => {
+                        const questionInput = document.getElementById('question');
+                        questionInput.value = `Explain this: "${text}"`;
+                        
+                        // Set video time
+                        const timeParts = timestamp.split(':');
+                        const seconds = parseInt(timeParts[0]) * 60 + parseInt(timeParts[1]);
+                        videoPlayer.currentTime = seconds;
+                        videoPlayer.play();
+
+                        // Automatically submit the form
+                        document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+                    });
+
+                    transcriptContainer.appendChild(lineElement);
+                }
+            });
+        });
+
+        const form = document.getElementById('chat-form');
+        const questionInput = document.getElementById('question');
+        const chatOutput = document.getElementById('chat-output');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const question = questionInput.value;
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+
+            appendMessage('You', question);
+            questionInput.value = '';
+
+            await fetch('/chatbot/mode', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: mode })
+            });
+
+            const response = await fetch('/chatbot', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: question })
+            });
+
+            const data = await response.json();
+            appendMessage('Assistant', data.response);
+        });
+
+        function appendMessage(sender, message) {
+            const messageElement = document.createElement('div');
+            messageElement.innerHTML = `<strong>${sender}:</strong> ${message}`;
+            chatOutput.appendChild(messageElement);
+            chatOutput.scrollTop = chatOutput.scrollHeight;
+        }
+    </script>
+</body>
+</html>

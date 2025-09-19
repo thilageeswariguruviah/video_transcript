@@ -1,0 +1,128 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.video-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    height: 70vh;
+}
+
+.transcript-container, .chat-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    background-color: #4a90e2;
+    color: white;
+    font-size: 1.5em;
+}
+
+h2 {
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #ddd;
+}
+
+#transcript {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.transcript-line {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.transcript-line:hover {
+    background-color: #e9f2fa;
+}
+
+#chat-window {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#chat-output {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#chat-output div {
+    padding: 8px 12px;
+    border-radius: 18px;
+    background-color: #f1f1f1;
+    max-width: 80%;
+}
+
+#chat-output div strong {
+    color: #4a90e2;
+}
+
+#chat-form {
+    padding: 20px;
+    border-top: 1px solid #ddd;
+}
+
+#question {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    gap: 15px;
+}
+
+.mode-selector label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+button {
+    width: 100%;
+    background-color: #4a90e2;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #357abd;
+}

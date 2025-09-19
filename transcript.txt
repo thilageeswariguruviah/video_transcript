@@ -1,0 +1,11 @@
+00:05 - Welcome to this lesson on the fundamental forces of nature.
+00:15 - We'll start with gravity, the force that keeps us on the ground and governs planetary orbits.
+00:32 - Newton's law of universal gravitation states that every particle attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between their centers.
+00:55 - Now, let's consider the electromagnetic force, which is responsible for electricity, magnetism, and light.
+01:10 - Unlike gravity, the electromagnetic force can be both attractive and repulsive.
+01:25 - It holds atoms together and is responsible for most of the everyday phenomena we observe.
+01:45 - Moving on to the strong nuclear force. This is the strongest of the four forces, but it acts over a very short range.
+02:05 - It's what binds protons and neutrons together in the nucleus of an atom, overcoming the electromagnetic repulsion between protons.
+02:30 - Finally, the weak nuclear force. This force is responsible for radioactive decay, a process where an atomic nucleus loses energy by emitting radiation.
+02:50 - It plays a crucial role in processes like the fusion reactions that power the sun.
+03:10 - To summarize, we have gravity, electromagnetism, the strong nuclear force, and the weak nuclear force. Understanding these is key to understanding the universe.
